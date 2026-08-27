@@ -33,6 +33,15 @@ A cyan-blue (`#4dd0f4`) eDEX-UI shell on deep purple-navy (`#0a0410`) with corne
 | **PREVIEW** | — | File preview/editor |
 | **TERMINAL** | — | Host terminal |
 
+## Widget Reconciliation
+
+Per the reference analysis (`analysis.json` `widgets.*`), the reference's
+tactical elements replace matching eDEX slots: **STATUS LIST** →
+`network-status`, **CHART PANEL** → `traffic`, **ENERGY RING** → `cpu`,
+**NODE GRAPH** → `info`, and the signature **MAIN DISC** (no eDEX
+counterpart) replaces the WORLD VIEW globe as the featured widget. See
+`docs/widget-map.md`.
+
 ## Animations
 
 - **MAIN DISC needle**: 6s linear rotation (CSS `@keyframes`, symmetric bounding-box pivot verified)
