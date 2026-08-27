@@ -27,3 +27,7 @@ probe-shot.png
 # ── logs ────────────────────────────────────────────────────────────────────
 *.log
 npm-debug.log*
+probe-shot.png
+review-raw.json
+animation-raw.json
+animation-t*.png
