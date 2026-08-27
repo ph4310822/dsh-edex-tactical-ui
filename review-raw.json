@@ -1,0 +1,177 @@
+{
+  "url": "http://127.0.0.1:3084/",
+  "shellPresent": true,
+  "timedOut": false,
+  "pageTitle": "DSH Local Build",
+  "errors": [],
+  "computedStyles": {
+    "--edex-green": "#4dd0f4",
+    "--edex-border": "#144c5c",
+    "--edex-panel-2": "#071013",
+    "--dsw-alias-label-primary": "#4dd0f4",
+    "--dsw-alias-border-l1": "#144c5c",
+    "bodyBackground": "rgb(10, 4, 16)",
+    "shellPresent": true,
+    "shellDisplay": "block",
+    "shellBg": "rgba(0, 0, 0, 0)",
+    "panels": {
+      "left": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "right": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "bottom": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "top": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgb(10, 4, 16)",
+        "margin": "0px"
+      }
+    },
+    "widgets": {
+      "info": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "cpu": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "processes": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "network-status": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "globe": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "traffic": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "files": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "preview": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "terminal": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      },
+      "center": {
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(77, 208, 244)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "margin": "0px"
+      }
+    },
+    "workspace": {
+      "sidebar": true,
+      "conversation": true,
+      "composer": true,
+      "center": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "margin": "0px",
+        "visibility": "visible"
+      }
+    },
+    "workspacePresent": true,
+    "worldViewGone": true,
+    "widgetIds": [
+      "info",
+      "cpu",
+      "processes",
+      "network-status",
+      "globe",
+      "traffic",
+      "files",
+      "preview",
+      "terminal",
+      "center"
+    ]
+  },
+  "workspacePresent": true,
+  "screenshot": "dsh-edex-ui-tactical/review-shot.png",
+  "probedAt": "2026-08-27T13:31:41.484Z"
+}

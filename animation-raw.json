@@ -1,0 +1,147 @@
+{
+  "url": "http://127.0.0.1:3084/",
+  "errors": [],
+  "environment": {
+    "reducedMotion": false,
+    "shellAnimatedCount": 1
+  },
+  "inventory": [
+    {
+      "desc": "g",
+      "testid": null,
+      "animationName": "_7WAloG_needle-rotate",
+      "transitionProperty": "all",
+      "infinite": true,
+      "rotation": true
+    },
+    {
+      "desc": "circle",
+      "testid": null,
+      "animationName": "none",
+      "transitionProperty": "stroke-dasharray",
+      "infinite": false,
+      "rotation": false
+    }
+  ],
+  "results": {
+    "anim_1": {
+      "desc": "g",
+      "testid": null,
+      "animationName": "_7WAloG_needle-rotate",
+      "transitionProperty": "all",
+      "infinite": true,
+      "rotation": true,
+      "samples": [
+        {
+          "angle": 3.001380320380635,
+          "opacity": "1",
+          "transform": "matrix(0.998628, 0.05236, -0.05236, 0.998628, 0, 0)",
+          "playState": "running",
+          "aabbCenter": {
+            "x": 1430,
+            "y": 259.50000762939453
+          }
+        },
+        {
+          "angle": 32.998983200756506,
+          "opacity": "1",
+          "transform": "matrix(0.83868, 0.544624, -0.544624, 0.83868, 0, 0)",
+          "playState": "running",
+          "aabbCenter": {
+            "x": 1430,
+            "y": 259.5
+          }
+        },
+        {
+          "angle": 62.967161799656466,
+          "opacity": "1",
+          "transform": "matrix(0.454501, 0.890746, -0.890746, 0.454501, 0, 0)",
+          "playState": "running",
+          "aabbCenter": {
+            "x": 1430,
+            "y": 259.50000762939453
+          }
+        },
+        {
+          "angle": 94.00685812494267,
+          "opacity": "1",
+          "transform": "matrix(-0.0698759, 0.997556, -0.997556, -0.0698759, 0, 0)",
+          "playState": "running",
+          "aabbCenter": {
+            "x": 1430,
+            "y": 259.5
+          }
+        },
+        {
+          "angle": 123.94937768421194,
+          "opacity": "1",
+          "transform": "matrix(-0.55846, 0.829531, -0.829531, -0.55846, 0, 0)",
+          "playState": "running",
+          "aabbCenter": {
+            "x": 1430,
+            "y": 259.49999237060547
+          }
+        },
+        {
+          "angle": 154.006950773823,
+          "opacity": "1",
+          "transform": "matrix(-0.898847, 0.438262, -0.438262, -0.898847, 0, 0)",
+          "playState": "running",
+          "aabbCenter": {
+            "x": 1430,
+            "y": 259.50000762939453
+          }
+        }
+      ],
+      "changed": true,
+      "running": true,
+      "duration": "6s",
+      "iteration": "infinite",
+      "rate": 60.40222818137695,
+      "direction": "clockwise",
+      "rateOk": true,
+      "pivotDrift": 0.0000152587890625,
+      "pivotOk": true,
+      "extentOk": true
+    },
+    "anim_2": {
+      "desc": "circle",
+      "testid": null,
+      "animationName": "none",
+      "transitionProperty": "stroke-dasharray",
+      "infinite": false,
+      "rotation": false,
+      "samples": [
+        {
+          "angle": null,
+          "opacity": "0.9",
+          "transform": "matrix(0, -1, 1, 0, 0, 100)",
+          "playState": "running",
+          "aabbCenter": {
+            "x": 136,
+            "y": 325.5
+          }
+        }
+      ],
+      "changed": false,
+      "running": true,
+      "duration": "0s",
+      "iteration": "1",
+      "rate": null,
+      "direction": null,
+      "rateOk": true,
+      "pivotDrift": null,
+      "pivotOk": true,
+      "extentOk": true
+    }
+  },
+  "verdict": {
+    "errorsZero": true,
+    "running": true,
+    "rateOk": true,
+    "pivotOk": true,
+    "extentOk": true,
+    "pass": true
+  },
+  "probedAt": "2026-08-27T13:32:02.163Z"
+}
