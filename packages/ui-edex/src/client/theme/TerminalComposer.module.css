@@ -22,13 +22,13 @@
    removed on unload. */
 :global(body) {
   --edex-font: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, Menlo, monospace;
-  --edex-green: #46f282;
-  --edex-dim: #30b65f;
-  --edex-border: #155b2d;
-  --edex-panel-2: #07130b;
-  --edex-amber: #e6c85c;
-  --edex-red: #e65a5a;
-  --edex-cyan: #5ad1e0;
+  --edex-green: #4dd0f4;
+  --edex-dim: #144c5c;
+  --edex-border: #144c5c;
+  --edex-panel-2: #1d1c24;
+  --edex-amber: #f0b429;
+  --edex-red: #f43f5e;
+  --edex-cyan: #4dd0f4;
 }
 
 /* Flatten the capsule: drop the rounded surface so the input reads as a bare

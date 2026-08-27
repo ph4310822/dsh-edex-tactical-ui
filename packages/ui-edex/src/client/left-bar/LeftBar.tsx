@@ -1,9 +1,8 @@
 /**
- * Left bar: a vertical stack of swappable system widgets — info
- * (clock/specs), CPU telemetry, and top processes. The composition lives in
+ * Left bar: a vertical stack of swappable system widgets — the node graph
+ * info, the energy ring gauge, and top processes. The composition lives in
  * the LEFT_WIDGETS registry below: add, remove, or reorder a widget by
- * editing one line (its implementation lives in its own folder under
- * widgets/), and every section shares the same chrome via WidgetSection.
+ * editing one line.
  */
 import type { LeftWidgetHooks, LeftWidgetSlot } from '../widgets/types.ts'
 import { WidgetSection } from '../widgets/WidgetSection.tsx'
@@ -14,8 +13,10 @@ import css from './LeftBar.module.css'
 
 /** The left panel's widget composition (top to bottom). */
 const LEFT_WIDGETS: LeftWidgetSlot[] = [
-  { id: 'info', Component: InfoWidget },
-  { id: 'cpu', title: 'CPU', Component: CpuWidget },
+  // NODE GRAPH: clock + network node graph / info.
+  { id: 'info', title: 'NODE GRAPH', Component: InfoWidget },
+  // ENERGY RING: circular energy/scan ring gauge.
+  { id: 'cpu', title: 'ENERGY RING', Component: CpuWidget },
   // Flex-fills the leftover bar height so the table runs into the loadavg
   // footer the widget itself renders.
   { id: 'processes', title: 'PROCESSES', fill: true, Component: ProcessWidget },

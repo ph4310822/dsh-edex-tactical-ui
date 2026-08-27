@@ -1,35 +1,40 @@
-/* CPU widget: per-core sparklines, metric row, memory/swap bars. */
+/* Cpu widget (TACTICAL ENERGY RING): circular ring gauge, metric row,
+   memory/swap bars. */
 
-.cpuPairs {
+.gauge {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  justify-content: center;
+  align-items: center;
   margin-bottom: 8px;
+  width: 100%;
 }
 
-.cpuPair {
+.gaugeSvg {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  color: var(--edex-cyan);
+}
+
+.gaugeReadout {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  pointer-events: none;
 }
 
-.cpuLabel {
-  width: 38px;
-  color: var(--edex-dim);
-  flex: none;
+.gaugePct {
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--edex-green);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--edex-green) 45%, transparent);
 }
 
-.cpuPct {
-  width: 42px;
-  text-align: right;
-  flex: none;
-}
-
-.spark {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  color: var(--edex-cyan);
+.gaugeArc {
+  transition: stroke-dasharray 0.4s ease;
 }
 
 .metricRow {
@@ -85,6 +90,6 @@
 }
 
 .blockOff {
-  background: var(--edex-border);
-  opacity: 0.4;
+  background: var(--edex-panel-2);
+  opacity: 0.5;
 }

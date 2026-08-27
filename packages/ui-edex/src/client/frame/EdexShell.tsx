@@ -43,6 +43,8 @@ export const CENTER_BOTTOM = '36vh'
 /** The top panel is empty, so it takes no space. Raise to give it height. */
 export const TOP_BAR_HEIGHT = '0px'
 
+export const CENTER_TITLE_HEIGHT = '18px'
+
 /** Placeholder body for the center widget slot (WidgetSection renders children, never the Component). */
 function CenterPlaceholder(): null {
   return null
@@ -57,6 +59,7 @@ function CenterPlaceholder(): null {
  */
 const CENTER_SLOT: WidgetSlot<Record<string, never>> = {
   id: 'center',
+  title: 'TACTICAL WORKSPACE',
   fill: true,
   bleed: true,
   Component: CenterPlaceholder,
@@ -153,7 +156,7 @@ export function EdexShell({
     frame.style.position = 'fixed'
     // The empty top panel takes no space (TOP_BAR_HEIGHT = 0), so the
     // original UI tiles from the viewport top like the shell bars.
-    frame.style.top = TOP_BAR_HEIGHT
+    frame.style.top = CENTER_TITLE_HEIGHT
     frame.style.left = CENTER_LEFT
     frame.style.right = CENTER_RIGHT
     frame.style.bottom = CENTER_BOTTOM

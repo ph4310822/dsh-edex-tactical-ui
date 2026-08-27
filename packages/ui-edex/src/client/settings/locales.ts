@@ -7,7 +7,7 @@ export const NS = 'settings.edex'
 export const zh = {
   'edex.themeColor': '主题色',
   'edex.custom': '自定义',
-  'edex.preset.terminal': '终端绿',
+  'edex.preset.analyzed': '战术青',
   'edex.preset.amber': '磷光琥珀',
   'edex.preset.cyan': '矩阵青',
   'edex.preset.violet': '等离子紫',
@@ -21,7 +21,7 @@ export type EdexThemeKey = keyof typeof zh
 export const en = {
   'edex.themeColor': 'Theme Color',
   'edex.custom': 'Custom',
-  'edex.preset.terminal': 'Terminal Green',
+  'edex.preset.analyzed': 'Tactical Cyan',
   'edex.preset.amber': 'Phosphor Amber',
   'edex.preset.cyan': 'Matrix Cyan',
   'edex.preset.violet': 'Plasma Violet',

@@ -1,4 +1,5 @@
-/* Network status widget: interface state readout. */
+/* Status List widget (TACTICAL): horizontal progress-bar status rows with
+   cyan fills. */
 
 .specLine {
   display: flex;
@@ -6,6 +7,7 @@
   gap: 8px;
   white-space: nowrap;
   overflow: hidden;
+  padding: 1px 0;
 }
 
 .specLine > span:last-child {
@@ -15,4 +17,51 @@
 
 .key {
   color: var(--edex-dim);
+}
+
+.on {
+  color: var(--edex-green);
+  text-shadow: 0 0 4px color-mix(in srgb, var(--edex-amber) 30%, transparent);
+}
+
+/* A horizontal progress-bar status row. */
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.statusLabel {
+  color: var(--edex-dim);
+  flex: none;
+  width: 42px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.statusBar {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  background: var(--edex-panel-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.statusFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+.fillOk {
+  background: var(--edex-green);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--edex-green) 40%, transparent);
+}
+
+.fillWarn {
+  background: var(--edex-amber);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--edex-amber) 45%, transparent);
 }

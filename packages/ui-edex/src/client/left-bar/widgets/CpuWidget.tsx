@@ -1,78 +1,84 @@
 /**
- * CPU widget: per-core-pair sparklines with live percentages, the
- * TEMP/MIN/MAX/TASKS metric row, and the memory/swap block bars.
+ * Cpu widget (TACTICAL ENERGY RING): the reference's circular energy/scan
+ * ring with arc ticks and a glow. This widget renders a circular ring gauge
+ * whose filled arc tracks the current CPU load, then the TEMP/MIN/MAX/TASKS
+ * metric row and memory/swap block bars.
  */
 import type { LeftWidgetHooks } from '../../widgets/types.ts'
 import css from './CpuWidget.module.css'
 
-/** Tiny SVG sparkline over a 0..100 series. */
-function Sparkline({ data, width = 64, height = 18 }: { data: readonly number[]; width?: number; height?: number }) {
-  const points = data
-    .map((value, index) => {
-      const x = data.length <= 1 ? 0 : (index / (data.length - 1)) * width
-      const y = height - (Math.min(100, Math.max(0, value)) / 100) * height
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-  return (
-    <svg
-      className={css.spark}
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      {points !== '' && <polyline points={points} fill="none" stroke="currentColor" strokeWidth="1" />}
-    </svg>
-  )
-}
-
-/** Segmented progress bar (block style). */
 function BlockBar({ used, total }: { used: number; total: number }) {
   const blocks = 20
   const ratio = total > 0 ? Math.min(1, Math.max(0, used / total)) : 0
   const filled = Math.round(ratio * blocks)
   return (
     <div className={css.blockBar} aria-hidden="true">
-      {Array.from({ length: blocks }, (_, index) => (
-        <span key={index} className={index < filled ? css.blockOn : css.blockOff} />
+      {Array.from({ length: blocks }, (_, i) => (
+        <span key={i} className={i < filled ? css.blockOn : css.blockOff} />
       ))}
     </div>
   )
 }
 
-/** CPU core-pair section: sparkline + percentage per pair (#1-2, #3-4...). */
-function CpuPairs({ busy, history }: { busy: readonly number[]; history: readonly (readonly number[])[] }) {
-  const pairs: { label: string; pct: number; series: readonly number[] }[] = []
-  for (let index = 0; index < busy.length; index += 2) {
-    const a = busy[index] ?? 0
-    const b = busy[index + 1]
-    pairs.push({
-      label: b === undefined ? `#${index + 1}` : `#${index + 1}-${index + 2}`,
-      pct: Math.round((a + (b ?? a)) / (b === undefined ? 1 : 2)),
-      series: history[index] ?? [],
-    })
-  }
+/** Energy Ring: a circular ring gauge with arc ticks + a filled arc. */
+function EnergyRing({ ratio }: { ratio: number }) {
+  const clamped = Math.max(0, Math.min(1, ratio))
+  const R = 42
+  const CX = 50
+  const CY = 50
+  const circumference = 2 * Math.PI * R
+  const ticks = Array.from({ length: 24 }, (_, i) => i * 15)
   return (
-    <div className={css.cpuPairs}>
-      {pairs.map(pair => (
-        <div key={pair.label} className={css.cpuPair}>
-          <span className={css.cpuLabel}>{pair.label}</span>
-          <Sparkline data={pair.series} />
-          <span className={css.cpuPct}>{String(pair.pct).padStart(3, ' ')}%</span>
-        </div>
-      ))}
+    <div className={css.gauge}>
+      <svg viewBox="0 0 100 100" className={css.gaugeSvg} aria-hidden="true">
+        <circle cx={CX} cy={CY} r={R} fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />
+        <circle cx={CX} cy={CY} r={R - 8} fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.35" />
+        {ticks.map(angle => {
+          const a = (angle * Math.PI) / 180
+          const major = angle % 90 === 0
+          return (
+            <line
+              key={angle}
+              x1={CX + (R - 4) * Math.cos(a)}
+              y1={CY + (R - 4) * Math.sin(a)}
+              x2={CX + R * Math.cos(a)}
+              y2={CY + R * Math.sin(a)}
+              stroke="currentColor"
+              strokeWidth={major ? 1.5 : 0.8}
+              opacity={major ? 0.8 : 0.4}
+            />
+          )
+        })}
+        <circle
+          cx={CX}
+          cy={CY}
+          r={R - 7}
+          fill="none"
+          stroke="var(--edex-green)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray={`${clamped * circumference} ${circumference}`}
+          transform={`rotate(-90 ${CX} ${CY})`}
+          opacity="0.9"
+          className={css.gaugeArc}
+        />
+      </svg>
+      <div className={css.gaugeReadout}>
+        <span className={css.gaugePct}>{Math.round(clamped * 100)}%</span>
+      </div>
     </div>
   )
 }
 
-/** CPU widget: per-core telemetry + memory/swap usage. */
+/** Cpu widget: Energy Ring + metric row + memory/swap bars. */
 export function CpuWidget({ usePanel }: LeftWidgetHooks) {
   const panel = usePanel(s => s)
+  const totalBusy = panel.cpuBusy.length > 0
+    ? panel.cpuBusy.reduce((a, b) => a + b, 0) / panel.cpuBusy.length / 100
+    : 0
   return (
     <>
-      <CpuPairs busy={panel.cpuBusy} history={panel.cpuHistory} />
+      <EnergyRing ratio={totalBusy} />
       <div className={css.metricRow}>
         <div className={css.metric}><span className={css.metricKey}>TEMP</span><span>{panel.thermalLevel === null ? '--' : String(Math.round(panel.thermalLevel))}</span></div>
         <div className={css.metric}><span className={css.metricKey}>MIN</span><span>{String(Math.round(panel.cpuMin))}%</span></div>

@@ -1,24 +1,24 @@
 /**
- * Right bar: a vertical stack of swappable network widgets — interface
- * status, the world-view globe, and traffic charts. The composition lives in
- * the RIGHT_WIDGETS registry below: add, remove, or reorder a widget by
- * editing one line (its implementation lives in its own folder under
- * widgets/), and every section shares the same chrome via WidgetSection.
+ * Right bar: a vertical stack of swappable widgets — the status list, the
+ * featured Main Disc, and the chart panel. The composition lives in the
+ * RIGHT_WIDGETS registry below: add, remove, or reorder a widget by editing
+ * one line.
  */
 import type { RightWidgetHooks, RightWidgetSlot } from '../widgets/types.ts'
 import { WidgetSection } from '../widgets/WidgetSection.tsx'
-import { GlobeWidget } from './widgets/GlobeWidget.tsx'
+import { MainDiscWidget } from './widgets/MainDiscWidget.tsx'
 import { NetworkStatusWidget } from './widgets/NetworkStatusWidget.tsx'
 import { TrafficWidget } from './widgets/TrafficWidget.tsx'
 import css from './RightBar.module.css'
 
 /** The right panel's widget composition (top to bottom). */
 const RIGHT_WIDGETS: RightWidgetSlot[] = [
-  { id: 'network-status', title: 'NETWORK STATUS', Component: NetworkStatusWidget },
-  // Compact padding so the square globe fills more of the bar.
-  { id: 'globe', title: 'WORLD VIEW', compact: true, Component: GlobeWidget },
-  // Flex-fills the bar's leftover height (screen − bottom panel − other sections).
-  { id: 'traffic', title: 'TRAFFIC', fill: true, Component: TrafficWidget },
+  // STATUS LIST: horizontal progress-bar status list.
+  { id: 'network-status', title: 'STATUS LIST', Component: NetworkStatusWidget },
+  // The featured MAIN DISC replaces the WORLD VIEW globe slot.
+  { id: 'globe', title: 'MAIN DISC', Component: MainDiscWidget },
+  // CHART PANEL: bar/line chart panel.
+  { id: 'traffic', title: 'CHART PANEL', fill: true, Component: TrafficWidget },
 ]
 
 /** The right column content (rendered inside the eDEX shell's right bar). */

@@ -1,0 +1,73 @@
+/* Main Disc widget: the TACTICAL reference's signature — a multi-ring
+   compass/radar disc with concentric rings, tick marks, glow arc segments,
+   crosshair, and a rotating needle. */
+
+.host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--edex-cyan);
+}
+
+.svg {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+}
+
+.rings {
+  color: var(--edex-cyan);
+}
+
+.ticks {
+  color: var(--edex-cyan);
+}
+
+.glowArc {
+  filter: drop-shadow(0 0 3px rgba(77, 208, 244, 0.6));
+}
+
+/* The needle rotates around the disc centre. The group contains a full
+   diameter line + a bright leading edge, so the bounding box is symmetric
+   about (110,110): transform-box: fill-box + transform-origin: center spins
+   it in place (the pivot coincides with the AABB centre — no orbit drift). */
+.needle {
+  color: var(--edex-amber);
+  animation: needle-rotate 6s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.core {
+  filter: drop-shadow(0 0 3px rgba(77, 208, 244, 0.8));
+}
+
+.readout {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.readoutLabel {
+  color: var(--edex-dim);
+}
+
+.readoutValue {
+  color: var(--edex-green);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--edex-green) 45%, transparent);
+}
+
+@keyframes needle-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .needle {
+    animation: none;
+  }
+}

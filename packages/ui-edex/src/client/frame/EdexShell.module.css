@@ -12,15 +12,15 @@
      is click-through everywhere except the panel cells below. */
   pointer-events: none;
 
-  --edex-bg: #000000;
-  --edex-panel: #000000;
-  --edex-panel-2: #05120a;
-  --edex-border: #155c31;
-  --edex-green: #46f282;
-  --edex-dim: #2eae5c;
-  --edex-amber: #e6c85c;
-  --edex-red: #e65a5a;
-  --edex-cyan: #5ad1e0;
+  --edex-bg: #0a0410;
+  --edex-panel: #0a0410;
+  --edex-panel-2: #1d1c24;
+  --edex-border: #144c5c;
+  --edex-green: #4dd0f4;
+  --edex-dim: #144c5c;
+  --edex-amber: #f0b429;
+  --edex-red: #f43f5e;
+  --edex-cyan: #4dd0f4;
   --edex-font: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, Menlo, monospace;
 
   /* The top panel is empty, so it takes no space: the bars and center region
@@ -122,6 +122,33 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+.centerWidget::before,
+.centerWidget::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--edex-amber) 30%, transparent));
+}
+.centerWidget::before {
+  background:
+    linear-gradient(var(--edex-border), var(--edex-border)) top left / 12px 1px,
+    linear-gradient(var(--edex-border), var(--edex-border)) top left / 1px 12px,
+    linear-gradient(var(--edex-border), var(--edex-border)) bottom right / 12px 1px,
+    linear-gradient(var(--edex-border), var(--edex-border)) bottom right / 1px 12px;
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 0, 100% 100%, 100% 100%;
+}
+.centerWidget::after {
+  background:
+    linear-gradient(var(--edex-border), var(--edex-border)) top right / 12px 1px,
+    linear-gradient(var(--edex-border), var(--edex-border)) top right / 1px 12px,
+    linear-gradient(var(--edex-border), var(--edex-border)) bottom left / 12px 1px,
+    linear-gradient(var(--edex-border), var(--edex-border)) bottom left / 1px 12px;
+  background-repeat: no-repeat;
+  background-position: 100% 0, 100% 0, 0 100%, 0 100%;
 }
 
 /* The same texture over the center region (the original UI), so the whole
