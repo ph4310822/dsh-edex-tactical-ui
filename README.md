@@ -1,65 +1,58 @@
-# dsh-edex-ui
+# eDEX-UI TACTICAL
 
-**DeepSeek Harness eDEX-UI shell plugin** — a terminal-inspired by https://github.com/GitSquared/edex-ui overlay for the
-DSH web GUI. Adds a classic eDEX-UI layout: system telemetry left bar, world-map
-right bar, filesystem browser, and a terminal-styled composer input — all wrapped
-around the original UI.
+> **Cyan-blue tactical command console** — a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) eDEX-UI shell variant, themed from the `sci-fi-interface-hud-download-videohive-15089902-free-hunterae-com-9.jpg` reference.
 
-![dsh-edex-ui screenshot](packages/bundle/assets/screenshot.png)
+![TACTICAL theme preview](preview.gif)
 
-## Features
+A cyan-blue (`#4dd0f4`) eDEX-UI shell on deep purple-navy (`#0a0410`) with corner-bracket line frames, cyan glow, and a signature **MAIN DISC** featured widget — a multi-ring compass/radar with rings, ticks, glow arcs, crosshair, and a rotating needle. The reference's tactical-console language — status lists, chart panels, energy rings, node graphs — is implemented in the live eDEX shell bars around the original DSH workspace.
 
-- **Left bar** — system overview panel: CPU, memory, swap, processes, platform
-  info, and thermal/power state, with per-core CPU sparklines
-- **Right bar** — network status + encom-globe world view with endpoint markers
-  and spline links, plus a dual up/down traffic chart with grid
-- **Top panel** — an empty full-width strip overlaying the shell's top edge
-  above every layer (ready for future chrome)
-- **Bottom panel** — one strip hosting three swappable widgets, each wrapped in
-  the same title/border chrome:
-  - **DIR** — filesystem browser as a terminal-style LIST (icon + name +
-    DIR/FILE), the same width as the left bar, with storage bar
-  - **PREVIEW** — file preview / editor pane (text, code, images), spanning
-    the center region
-  - **TERMINAL** — a real host shell: commands execute through the
-    `systemMetrics.runCommand` Remote (`sh -c`, 30s timeout), with client-side
-    `cd`/`clear`/`help`/`pwd`, ↑/↓ history, and a prompt that follows the
-    filesystem browser until you run your first command
-- **Terminal-styled composer** — flattened input capsule, green block caret, and
-  a `~/<workspace>` path prompt at the left edge of the input area
-- **Workspace-follow** — the dir panel and prompt track the active conversation's
-  workspace; switching sessions navigates both the filesystem browser and the
-  prompt
-- **Green-on-black skin** — token overrides recolour the entire original UI to
-  terminal green, without touching the user's theme preference
+## Theme
+
+| Property | Value |
+|----------|-------|
+| Background | `#0a0410` |
+| Panel tone | `#1d1c24` |
+| Primary accent | `#4dd0f4` (cyan-blue) |
+| Secondary accent | `#144c5c` (dark teal) |
+| Text primary | `#e8f7ff` |
+| Semantic | warn `#f0b429`, error `#f43f5e` |
+| Card frames | corner brackets / L-shapes, 1px `#144c5c`, 0px radius, subtle cyan glow |
+| Active indicators | cyan-blue `#4dd0f4` glow |
+
+## Widgets
+
+| Widget | Reference match | Description |
+|--------|----------------|-------------|
+| **NODE GRAPH** | info (partial) | Clock + network node graph / info |
+| **ENERGY RING** | cpu (high) | Circular energy/scan ring gauge |
+| **PROCESSES** | — | Top processes table + loadavg footer |
+| **STATUS LIST** | network-status (high) | Horizontal progress-bar status rows |
+| **MAIN DISC** | globe (featured) | Multi-ring compass/radar: rings, ticks, glow arcs, crosshair, rotating needle |
+| **CHART PANEL** | traffic (high) | Bar/line chart panel |
+| **FILES** | — | Filesystem browser |
+| **PREVIEW** | — | File preview/editor |
+| **TERMINAL** | — | Host terminal |
+
+## Animations
+
+- **MAIN DISC needle**: 6s linear rotation (CSS `@keyframes`, symmetric bounding-box pivot verified)
 
 ## Installation
 
-The plugin is published to npm as `@danielng23/dsh-edex-ui`. From the harness
-checkout:
-
-```sh
-pnpm dsh plugin --profile web add @danielng23/dsh-edex-ui
-pnpm dsh web   # serves the eDEX shell over the default GUI
+```bash
+pnpm dsh plugin add @danielng23/dsh-edex-tactical-ui
 ```
 
-To run the local checkout instead of the npm release (for development), add
-the bundle with a `file:` path — its `file:` dependency specs link the local
-sub-packages:
-
-```sh
-pnpm dsh plugin --profile web add file:/path/to/dsh-edex-ui/packages/bundle
-```
-
-See [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) for the three-instance port
-layout (3080 baseline / 3081 npm / 3083 local), the build, and the iteration
-workflow.
+Restart the harness (`pnpm dsh --port 3084`), then open **Settings → General → Theme Color** and pick **Tactical Cyan** (or any preset).
 
 ## Development
 
-See [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) for the full build, install,
-and iteration workflow. The widget architecture for the shell bars is
-documented in [WIDGETS.md](WIDGETS.md).
+```bash
+git clone https://github.com/ph4310822/dsh-edex-tactical-ui
+cd dsh-edex-tactical-ui
+DSH_HARNESS=../deepseek-harness pnpm link
+pnpm build
+```
 
 ## Packages
 
