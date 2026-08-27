@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "filename": "sci-fi-interface-hud-download-videohive-15089902-free-hunterae-com-9.jpg",
+    "slug": "tactical",
+    "source": "vision",
+    "variant": "dsh-edex-ui-tactical",
+    "projectName": "dsh-edex-tactical-ui",
+    "themeLabel": "TACTICAL"
+  },
+  "theme": {
+    "background": "#0a0410",
+    "panelTone": "#1d1c24",
+    "primaryAccent": "#4dd0f4",
+    "secondaryAccent": "#144c5c",
+    "textPrimary": "#e8f7ff",
+    "textSecondary": "#5a7a8c",
+    "semanticColors": {
+      "success": "#4dd0f4",
+      "warn": "#f0b429",
+      "error": "#f43f5e",
+      "info": "#4dd0f4"
+    },
+    "glowColor": "#4dd0f4",
+    "titleText": "#e8f7ff",
+    "notes": "Cyan-blue tactical HUD on deep purple-navy; red alerts, amber warns; dense grid of monitoring panels around a central multi-ring compass/radar disc."
+  },
+  "borderFeatures": {
+    "frame": {
+      "presence": "partial",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#144c5c",
+      "cornerRadiusPx": 0,
+      "glow": { "color": "#4dd0f4", "blurPx": 4, "intensity": "subtle" },
+      "notes": "Thin 1px line rectangles with cut/corner-bracket edges; segmented lines and micro ticks; glow on key modules."
+    },
+    "cards": {
+      "presence": "corner-brackets",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#144c5c",
+      "cornerRadiusPx": 0,
+      "glow": { "color": "#4dd0f4", "blurPx": 3, "intensity": "subtle" },
+      "notes": "Corner-bracket / L-shape line frames with cut corners, 0px radius; thin line borders, not full thick rectangles; subtle cyan glow."
+    },
+    "dividers": {
+      "presence": "partial",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#2a3a4a",
+      "cornerRadiusPx": 0,
+      "glow": null,
+      "notes": "Thin separators between the dense monitoring panels."
+    },
+    "inputs": {
+      "presence": "full",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#144c5c",
+      "cornerRadiusPx": 0,
+      "glow": null,
+      "notes": "ON/OFF switches and RETURN/FUNCTION text controls with thin line borders."
+    },
+    "activeIndicators": {
+      "presence": "full",
+      "style": "solid",
+      "widthPx": 1,
+      "color": "#4dd0f4",
+      "cornerRadiusPx": 0,
+      "glow": { "color": "#4dd0f4", "blurPx": 4, "intensity": "moderate" },
+      "notes": "Cyan-blue active/scan highlight with glow."
+    }
+  },
+  "layout": {
+    "regions": [
+      { "name": "tacticalConsole", "topBar": "chart panel + ring indicator + monitor window + status list", "leftBar": "bar chart, line chart, network nodes, heat-map window, ring gauge", "rightBar": "highlight energy ring + log text + parameter bars", "bottomBar": "waveform bars, ON/OFF switches, RETURN/FUNCTION controls, line chart + timer", "cards": "corner-bracket thin line frames", "gauges": "multiple circular gauges + central multi-ring compass/radar disc", "radar": "large central multi-ring compass/radar disc — the signature" }
+    ]
+  },
+  "keyElements": [
+    { "type": "disc", "description": "Large central multi-ring compass/radar disc: concentric rings, dense ticks, arc segments, crosshair, needle/radial marks, blue-white glow with red accents — the signature", "region": "center" },
+    { "type": "ring", "description": "Highlighted circular energy/scan ring module (bright cyan)", "region": "rightBar" },
+    { "type": "gauge", "description": "Large circular ring gauge in the lower-left (meter/cooling ring)", "region": "bottomBar" },
+    { "type": "charts", "description": "Bar charts, line charts, trend graphs, waveform bars", "region": "sides,bottom" },
+    { "type": "nodes", "description": "Network topology node graph + small map/heat window with crosshair", "region": "leftBar" },
+    { "type": "controls", "description": "ON/OFF switches + RETURN/FUNCTION text controls", "region": "bottomBar" },
+    { "type": "status", "description": "Horizontal progress-bar list (person/object status)", "region": "topBar" }
+  ],
+  "widgets": {
+    "reference": [
+      { "name": "MAIN DISC", "type": "disc", "region": "center", "description": "Large central multi-ring compass/radar disc with ticks, arcs, crosshair, needle — the signature" },
+      { "name": "ENERGY RING", "type": "ring", "region": "rightBar", "description": "Highlighted circular energy/scan ring (bright cyan)" },
+      { "name": "RING GAUGE", "type": "gauge", "region": "bottomBar", "description": "Large circular ring gauge (meter/cooling)" },
+      { "name": "CHART PANEL", "type": "chart", "region": "sides", "description": "Bar/line/trend charts + waveform bars" },
+      { "name": "STATUS LIST", "type": "status", "region": "topBar", "description": "Horizontal progress-bar list" },
+      { "name": "CONTROLS", "type": "controls", "region": "bottomBar", "description": "ON/OFF switches + RETURN/FUNCTION" },
+      { "name": "NODE GRAPH", "type": "nodes", "region": "leftBar", "description": "Network topology node graph" }
+    ],
+    "matches": [
+      { "reference": "ENERGY RING", "slot": "cpu", "match": "high", "notes": "Circular energy/scan ring → cpu slot" },
+      { "reference": "CHART PANEL", "slot": "traffic", "match": "high", "notes": "Bar/line chart panel → traffic slot" },
+      { "reference": "STATUS LIST", "slot": "network-status", "match": "high", "notes": "Horizontal progress-bar status list → network-status slot" },
+      { "reference": "NODE GRAPH", "slot": "info", "match": "partial", "notes": "Network node graph + info text → info slot" },
+      { "reference": "RING GAUGE", "slot": "processes", "match": "partial", "notes": "Ring gauge readouts → processes area" }
+    ],
+    "featured": {
+      "reference": "MAIN DISC",
+      "name": "MAIN DISC",
+      "slot": "globe",
+      "description": "Large central multi-ring compass/radar disc — signature, no eDEX counterpart → replaces WORLD VIEW globe"
+    }
+  }
+}
